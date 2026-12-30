@@ -1,114 +1,210 @@
 
 # 🎓 Student Performance Analyzer
 
+An AI-powered academic assistance platform designed to help students monitor their academic progress, identify areas for improvement, and receive personalized learning guidance.
+
 ## 📌 Overview
 
-The **Student Performance Analyzer** is a Generative AI-based academic assistance system designed to help students understand their academic performance and enable faculty to analyze student progress efficiently.
+**Student Performance Analyzer** is a web-based academic assistance system that combines academic performance monitoring, personalized study planning, and Generative AI.
 
-The system provides separate interfaces for students and faculty, combining academic data analysis with an AI-powered chatbot to deliver personalized insights, study recommendations, and academic support.
+The platform provides separate student and faculty interfaces, with a focus on making academic information easier to understand and helping students improve their learning outcomes.
 
-Students can analyze their marks, attendance, and assignment scores, while faculty can upload academic records, identify students who need attention, analyze subject-wise performance, and generate class-level insights.
+Students can manage their academic information, monitor attendance, explore performance insights, create personalized study plans, and interact with an AI-powered academic companion.
+
+The project integrates a locally running Large Language Model (LLM) to provide conversational academic assistance.
 
 ## 🎯 Problem Statement
 
-Student academic data is often scattered across marksheets, attendance registers, and learning platforms. As a result, students who are struggling may not be identified early enough to receive meaningful support.
+Students often find it difficult to understand their academic performance beyond the marks and attendance percentages displayed in traditional academic systems.
 
-Faculty members also lack a quick and explainable way to understand why a student is underperforming and what actions could help. Existing tools mainly display raw numbers without providing personalized guidance or actionable recommendations.
+Academic information is distributed across different records, making it challenging to identify weak subjects, monitor progress, and develop effective study strategies.
+
+Similarly, faculty members need better ways to interpret student performance and provide meaningful academic guidance.
+
+The Student Performance Analyzer aims to address these challenges by bringing academic monitoring, study planning, and AI-powered assistance together in one platform.
 
 ## 💡 Proposed Solution
 
-The Student Performance Analyzer combines academic data analysis and Generative AI to transform raw academic information into meaningful insights.
+The system provides an interactive academic environment where students can:
 
-- Students can enter their academic details and receive personalized performance analysis.
-- Faculty can upload Excel sheets containing student records for automated analysis.
-- An AI-powered chatbot provides conversational academic assistance.
-- The system identifies weak subjects and students requiring attention.
-- Course materials and academic documents can be used to provide context-based answers.
+- Maintain and review their academic information.
+- Monitor attendance and academic progress.
+- Identify subjects and topics that require improvement.
+- Generate personalized study plans.
+- Interact with an AI companion for academic assistance.
+- Customize their learning environment and AI companion preferences.
+
+The platform uses Generative AI to provide conversational guidance and support personalized learning.
 
 ## ✨ Features
 
 ### 👨‍🎓 Student Module
-- Enter marks, attendance, assignment scores, and other academic details.
-- View academic performance summaries.
-- Identify weak subjects and areas requiring improvement.
-- Receive personalized study suggestions.
-- Generate improvement plans.
-- Interact with an AI chatbot for academic guidance.
+
+- **Student Authentication:** Secure registration and login functionality.
+- **Personalized Dashboard:** Interactive dashboard with customizable widgets and profile settings.
+- **Academic Management:** Add and manage academic marks and performance information.
+- **Attendance Tracking:** Monitor attendance records and attendance percentages.
+- **AI Insights:** Access AI-powered academic assistance and personalized guidance.
+- **Study Planner:** Generate structured study plans using academic information, attendance, learning goals, and available study hours.
+- **Personalization:** Customize dashboard appearance, profile preferences, and learning environment.
+
+### 🤖 AI Companion
+
+The platform includes an AI-powered conversational companion designed to assist students with their academic activities.
+
+Key capabilities include:
+
+- Conversational academic assistance.
+- Explanations of academic concepts.
+- Personalized study guidance.
+- Multiple AI companion personalities.
+- Customizable communication styles and response preferences.
+- Adjustable explanation styles, answer lengths, and motivation preferences.
+- Conversation history maintained in browser storage.
+
+The AI Companion uses **Ollama with the Llama 3.2 model** to generate responses locally.
+
+### 📅 Study Planner
+
+The Study Planner helps students organize their learning activities through personalized study schedules.
+
+Features include:
+
+- Study plans based on available study hours.
+- Selection of study duration and starting date.
+- Identification of weak subjects and topics.
+- Exam preparation goals.
+- Learning, practice, revision, and mock-test activities.
+- Customizable study sessions and break durations.
+- Progress tracking through completed study tasks.
 
 ### 👩‍🏫 Faculty Module
-- Upload Excel sheets containing student academic records.
-- Automatically process academic data and calculate statistics.
-- Analyze subject-wise student performance.
-- Identify students requiring additional attention.
-- Generate overall class performance reviews.
-- Ask AI-powered questions about individual students or the entire class.
-- Receive data-based observations and academic support recommendations.
 
-### 🤖 AI-Powered Assistance
-- Conversational interaction for students and faculty.
-- Personalized academic insights.
-- Study recommendations and improvement strategies.
-- Data-based performance summaries.
-- Context-aware responses using uploaded course materials and academic documents.
+The project is designed to support faculty members in monitoring student progress and understanding academic performance.
 
-## 🔄 System Workflow
+Planned faculty capabilities include:
 
-1. **Data Input** – Students enter their academic details, while faculty upload Excel files containing student records.
-2. **Data Processing** – The backend validates academic records and calculates performance statistics.
-3. **Performance Analysis** – The system analyzes marks, attendance, assignments, and subject-wise results.
-4. **AI Insights** – Generative AI produces summaries, observations, and recommendations based on the academic data.
-5. **Chatbot Interaction** – Students and faculty interact with the AI chatbot to obtain personalized insights.
-6. **Academic Support** – Students receive improvement suggestions, while faculty obtain insights to support students more effectively.
+- Faculty authentication and dashboard.
+- Academic record management.
+- Excel-based student data uploads.
+- Subject-wise performance analysis.
+- Identification of students requiring academic attention.
+- Class-level performance summaries.
 
-## 🏗️ System Modules
+## 🏗️ System Architecture
 
-| Module | Description |
-|---|---|
-| Student Interface | Allows students to enter and analyze their academic information. |
-| Faculty Interface | Enables faculty to upload and analyze student academic records. |
-| Academic Data Processing | Validates records and calculates academic statistics. |
-| Performance Analysis | Identifies weak subjects, performance patterns, and students requiring attention. |
-| AI Chatbot | Provides conversational academic insights and recommendations. |
-| Document-Based Assistance | Uses uploaded course materials and academic documents to provide relevant answers. |
+The application follows a frontend-backend architecture.
 
-## 🚀 Future Enhancements
+| Component            | Technology     | Purpose                                                           |
+| -------------------- | -------------- | ----------------------------------------------------------------- |
+| Frontend             | React.js       | Interactive user interface                                        |
+| Frontend Development | Vite           | Development server and build tool                                 |
+| Backend              | Python FastAPI | API development and application logic                             |
+| Database             | MongoDB        | User authentication and account information                       |
+| AI Integration       | Ollama         | Local LLM execution                                               |
+| Language Model       | Llama 3.2      | Conversational AI responses                                       |
+| Browser Storage      | localStorage   | Academic information, preferences, conversations, and study plans |
 
-- Predictive models for early dropout-risk detection.
-- Support for regional languages such as Telugu and Hindi.
-- Integration with university ERP and Learning Management Systems (LMS).
-- Fine-tuned or model-routing approaches to reduce AI cost and latency.
-- Parent and mentor notifications.
-- Feedback mechanisms to measure the effectiveness of recommendations.
+### 🔄 AI Companion Workflow
 
-## 🛠️ Technologies
+1. The student enters a message through the React frontend.
+2. The frontend sends the request to the FastAPI backend.
+3. The backend processes the request and communicates with the locally running Ollama API.
+4. Ollama generates a response using the Llama 3.2 model.
+5. The response is returned through FastAPI to the frontend.
+6. The conversation is maintained in browser localStorage.
 
-The project combines:
+### 🔐 Data Storage Approach
+
+The project follows a separated data-storage approach.
+
+- **MongoDB:** Stores user registration and authentication information.
+- **Browser localStorage:** Maintains student academic information, attendance data, AI conversations, study plans, and personalization preferences.
+
+This approach minimizes the amount of personal academic information stored in the central database.
+
+## 🛠️ Technologies Used
+
+**Frontend**
+
+- React.js
+- Vite
+- JavaScript
+- HTML5
+- CSS3
+
+**Backend**
+
+- Python
+- FastAPI
+- Uvicorn
+
+**Database**
+
+- MongoDB
+
+**Artificial Intelligence**
 
 - Generative AI
-- Academic Data Analysis
-- Conversational AI
-- Excel Data Processing
-- Document-Based Question Answering
-- Web-Based Student and Faculty Interfaces
+- Ollama
+- Llama 3.2
+- Large Language Models (LLMs)
 
-*The specific implementation technologies can be updated here as the project development progresses.*
+**Development Tools**
+
+- Visual Studio Code
+- MongoDB
+- Ollama
+- Git and GitHub
+
+## 🚀 Running the Project Locally
+
+### Prerequisites
+
+Install the following:
+
+- Node.js and npm
+- Python
+- MongoDB
+- Ollama
+
+## 🔮 Future Enhancements
+
+- Complete faculty dashboard and academic record management.
+- Excel-based bulk student data processing.
+- Advanced subject-wise and class-level performance analytics.
+- Retrieval-Augmented Generation (RAG) for course materials and academic documents.
+- Predictive models for early identification of students requiring academic support.
+- Regional language support, including Telugu and Hindi.
+- Integration with university ERP and Learning Management Systems.
+- Cloud-based AI deployment to support remote access.
+- Parent and mentor communication features.
+- Improved AI model routing to reduce response time and computational costs.
 
 ## 👥 Team Members
 
-- **Vungarala Moukthika**
 - **Suggula Sri Vishnupriya**
+- **Vungarala Moukthika**
 
-**Team Number:** 11  
+**Team Number:** 11
 **Section:** 9
 
 ## 🎓 Academic Project
 
-**Course:** Generative AI and AI Platform Engineering  
-**Course Code:** 25CS2207E  
-**Academic Year:** 2026–2027  
-
-**Institution:** KL University, Hyderabad
+| Detail        | Information                               |
+| ------------- | ----------------------------------------- |
+| Course        | Generative AI and AI Platform Engineering |
+| Course Code   | 25CS2207E                                 |
+| Academic Year | 2026–2027                                 |
+| Institution   | KL University, Hyderabad                  |
 
 ---
 
-> The Student Performance Analyzer aims to simplify academic performance monitoring, support informed academic decisions, and encourage continuous improvement among students through Generative AI.
+## 📌 Project Status
+
+The project is under active development. The student-facing application, authentication system, academic management interface, attendance functionality, AI Companion integration, and Study Planner are part of the current implementation. Faculty analytics and advanced document-based AI capabilities are planned enhancements.
+
+---
+
+**Student Performance Analyzer** aims to make academic monitoring more meaningful by combining technology, personalized learning, and Generative AI to encourage continuous academic improvement.
+
